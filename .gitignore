@@ -1,0 +1,16 @@
+clients/*
+sessions/*
+db/*
+notes/*
+configs/*
+ui
+
+**/__pycache__/
+.venv
+.env
+.vscode
+.ruff_cache
+uv.lock
+
+test.*
+*.test
