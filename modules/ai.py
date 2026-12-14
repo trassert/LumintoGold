@@ -83,7 +83,6 @@ class AIClient:
             max_tokens=self.max_tokens,
         )
         answer = response.choices[0].message.content or ""
-        # router may echo back the model alias it used
         used_model = response.model or model
         return answer, used_model
 
@@ -140,7 +139,6 @@ class AIChatSession:
             if system_prompt
             else []
         )
-        # Keep last 50 turns to avoid overwhelming context
         recent = self.history[-100:]
         messages += [m for m in recent if m["role"] in ("user", "assistant")]
         messages.append({"role": "user", "content": user_message})

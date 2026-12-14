@@ -66,7 +66,6 @@ async def set_ai_model(model: str) -> None:
         None,
     )
     if ai_index is None:
-        # ai-блока нет — добавляем в конец файла.
         lines.append(f"\nai:\n  model: {model}\n")
     else:
         indent = "  "

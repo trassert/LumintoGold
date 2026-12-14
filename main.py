@@ -200,7 +200,6 @@ class UserbotManager:
             generator.stop()
             self._task_signatures.pop(name, None)
             return
-        # Если интервал не сохранён в файле клиента, берём дефолт реестра/UI.
         fallback = _TASK_CONFIG[enabled_key][0]
         interval = max(1, int(await self.settings.get(interval_key, fallback)))
         random_delay = None
@@ -270,7 +269,6 @@ class UserbotManager:
         model = str(config.config.ai.model or "auto").strip()
         if model not in ("auto", "auto:fast", "auto:smart"):
             model = "auto"
-        # Плейсхолдер base_url означает, что роутер ещё не настроен.
         unconfigured = not api_key or "YOUR_ROUTER_HOST" in base_url
         voice_model = (
             await self.settings.get("ai.voice_model")
@@ -441,8 +439,6 @@ class UserbotManager:
         on(r"\.авто clickbee$", self.clickbee.toggle)
         on(r"\.id (.+)", self.get_id)
         on(r"\.иичистка", self.ai_clear)
-        # on(r"\.мии$", self.ai_model)
-        # on(r"\.мии (.+)$", self.ai_model)
         on(r"\.прокси(.*)", self.fp)
         on(r"\.погода (.+)", self.get_weather)
         on(r"\.ip (.+)", self.ipman)
@@ -1421,7 +1417,6 @@ def _restart_process() -> None:
     """Перезапускает скрипт через os.execv."""
     python = sys.executable
     script = str(Path(__file__).resolve())
-    # Формируем аргументы: [python, script, ...sys.argv[1:]]
     args = [python, script] + sys.argv[1:]
 
     logger.info(f"Перезапуск скрипта: {' '.join(args)}")

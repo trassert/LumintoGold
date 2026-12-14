@@ -302,7 +302,6 @@ async function checkUpdateAvailability() {
     const data = await api("/api/update/status");
     state.updateAvailable = Boolean(data.available);
   } catch {
-    /* оставляем кнопки по умолчанию */
   }
 }
 
@@ -492,7 +491,6 @@ async function stopAll() {
 }
 
 function waitPanel(timeoutMs = 120000) {
-  // Ждём, пока панель снова ответит после перезапуска процесса.
   return new Promise((resolve) => {
     const start = Date.now();
     const check = async () => {
@@ -503,7 +501,6 @@ function waitPanel(timeoutMs = 120000) {
         });
         if (response.ok) return resolve(true);
       } catch {
-        /* панель ещё не поднялась */
       }
       if (Date.now() - start >= timeoutMs) return resolve(false);
       setTimeout(check, 1500);
